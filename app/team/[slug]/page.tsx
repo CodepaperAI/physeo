@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { teamMembers } from "@/data/team";
 import TeamMemberContent from "./team-member-content";
+import SchemaScript from "@/components/seo/SchemaScript";
+import { personSchema, breadcrumbListSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return teamMembers.map((m) => ({ slug: m.slug }));
@@ -38,5 +40,25 @@ export default async function TeamMemberPage({
     notFound();
   }
 
-  return <TeamMemberContent member={member} />;
+  return (
+    <>
+      <SchemaScript
+        schemas={[
+          personSchema({
+            name: member.name,
+            slug: member.slug,
+            jobTitle: member.role,
+            description: member.detailedProfile,
+            image: member.image,
+          }),
+          breadcrumbListSchema([
+            { name: "Home", url: "/" },
+            { name: "Team", url: "/team" },
+            { name: member.name, url: `/team/${member.slug}` },
+          ]),
+        ]}
+      />
+      <TeamMemberContent member={member} />
+    </>
+  );
 }

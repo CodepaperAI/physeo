@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
+import { submitToCrm } from "@/lib/crm";
 
 const serviceOptions = [
   "Physiotherapy",
@@ -28,18 +29,29 @@ const AppointmentSection = () => {
   const [form, setForm] = useState({ name: "", email: "", phone: "", service: "", date: "", time: "", message: "" });
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.service || !form.date) {
       toast({ title: "Please fill required fields", variant: "destructive" });
       return;
     }
     setLoading(true);
-    setTimeout(() => {
+    const res = await submitToCrm({
+      source: "home/appointment-section",
+      segment: "patient",
+      fields: { ...form },
+    });
+    setLoading(false);
+    if (res.ok) {
       toast({ title: "Appointment Requested!", description: "We'll confirm your booking shortly." });
       setForm({ name: "", email: "", phone: "", service: "", date: "", time: "", message: "" });
-      setLoading(false);
-    }, 1000);
+    } else {
+      toast({
+        title: "Couldn't submit",
+        description: `${res.error}. Please call 647-259-7137.`,
+        variant: "destructive",
+      });
+    }
   };
 
   return (
@@ -57,8 +69,8 @@ const AppointmentSection = () => {
             <div className="space-y-5">
               {[
                 { icon: Phone, label: "Phone", value: "647-259-7137" },
-                { icon: Mail, label: "Email", value: "info@apexrehab.com" },
-                { icon: MapPin, label: "Location", value: "Unit 3A, 1200 Derry Rd East, Mississauga, ON L5T 0B3" },
+                { icon: Mail, label: "Email", value: "info@apexrehab.ca" },
+                { icon: MapPin, label: "Locations", value: "Mississauga: Unit 3A, 1200 Derry Rd East, L5T 0B3 · Brampton (secondary)" },
                 { icon: Clock, label: "Hours", value: "Mon–Fri: 11AM – 7PM | Sat: 10AM – 2PM | Sun: Closed" },
               ].map((item) => (
                 <div key={item.label} className="flex items-start gap-4">

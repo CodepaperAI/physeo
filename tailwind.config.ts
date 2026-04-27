@@ -68,13 +68,17 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
         apex: {
-          dark: "hsl(var(--apex-dark))",
-          darker: "hsl(var(--apex-darker))",
-          teal: "hsl(var(--apex-blue))",
-          "teal-light": "hsl(var(--apex-blue-light))",
-          blue: "hsl(var(--apex-blue))",
-          "blue-light": "hsl(var(--apex-blue-light))",
+          teal: "hsl(var(--apex-teal))",
+          "teal-light": "hsl(var(--apex-teal-light))",
           navy: "hsl(var(--apex-navy))",
+          "navy-dark": "hsl(var(--apex-navy-dark))",
+          amber: "hsl(var(--apex-amber))",
+          "amber-foreground": "hsl(var(--apex-amber-foreground))",
+          // Legacy aliases — kept so existing class refs don't break mid-phase
+          dark: "hsl(var(--apex-navy))",
+          darker: "hsl(var(--apex-navy-dark))",
+          blue: "hsl(var(--apex-teal))",
+          "blue-light": "hsl(var(--apex-teal-light))",
         },
       },
       borderRadius: {

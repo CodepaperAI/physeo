@@ -42,7 +42,7 @@ const WhyUsSection = () => (
           <p className="text-muted-foreground leading-relaxed mb-8 max-w-md mx-auto">
             Take the first step toward a pain-free life. Our team is ready to create a personalized recovery plan tailored to your needs.
           </p>
-          <Button asChild size="lg" className="rounded-full px-10 font-semibold">
+          <Button asChild size="lg" variant="cta" className="rounded-full px-10">
             <Link href="/book-appointment">
               Book Appointment <ArrowRight className="w-4 h-4 ml-1" />
             </Link>

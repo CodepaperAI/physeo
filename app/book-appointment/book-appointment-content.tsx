@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
+import { submitToCrm } from "@/lib/crm";
+import { track } from "@/lib/analytics";
 
 const heroImg = "/assets/hero-1.jpg";
 const sideImg = "/assets/booking-sidebar.jpg";
@@ -36,21 +38,33 @@ export default function BookAppointmentContent() {
   });
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.service) {
       toast({ title: "Please fill all required fields", variant: "destructive" });
       return;
     }
     setLoading(true);
-    setTimeout(() => {
+    track({ name: "form_start", params: { source: "book-appointment" } });
+    const res = await submitToCrm({
+      source: "book-appointment",
+      segment: "patient",
+      fields: { ...form },
+    });
+    setLoading(false);
+    if (res.ok) {
       toast({
         title: "Appointment Requested!",
         description: "We'll contact you shortly to confirm your booking.",
       });
       setForm({ name: "", email: "", phone: "", service: "", message: "" });
-      setLoading(false);
-    }, 1000);
+    } else {
+      toast({
+        title: "Couldn't submit request",
+        description: `${res.error}. Please call 647-259-7137.`,
+        variant: "destructive",
+      });
+    }
   };
 
   return (

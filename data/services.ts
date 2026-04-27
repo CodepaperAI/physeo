@@ -13,8 +13,30 @@ const serviceNonRmtMassage = "/assets/service-non-rmt-massage.jpg";
 const servicePersonalizedWellness = "/assets/service-personalized-wellness.jpg";
 const serviceOsteopathy = "/assets/service-osteopathy.jpg";
 
+// Biometric service placeholders — awaiting client-supplied imagery
+const serviceFce = "/assets/therapy-shoulder.jpg";
+const serviceFmc = "/assets/therapy-hand.jpg";
+const service3dMovement = "/assets/therapy-neck.jpg";
+const serviceErgonomic = "/assets/program-ergonomic-assessment.jpg";
+const serviceGrip = "/assets/service-chiropody.jpg";
+const serviceHrv = "/assets/recovery-center.jpg";
+const serviceFallRisk = "/assets/program-senior-balance.jpg";
+
+// Insurance & legal service placeholders — awaiting client imagery
+const serviceRtw = "/assets/program-ergonomic-assessment.jpg";
+const serviceRts = "/assets/therapy-shoulder.jpg";
+const serviceMedicoLegal = "/assets/service-wsib.jpg";
+
+export type ServiceCategory =
+  | "clinical"
+  | "biometric"
+  | "insurance-legal"
+  | "corporate"
+  | "senior";
+
 export interface Service {
   slug: string;
+  category: ServiceCategory;
   image: string;
   title: string;
   shortDesc: string;
@@ -29,9 +51,18 @@ export interface Service {
   externalLink?: { url: string; label: string };
 }
 
+export const serviceCategories: { id: ServiceCategory; label: string; description: string }[] = [
+  { id: "clinical", label: "Clinical Therapies", description: "Evidence-based hands-on treatment for recovery and pain management." },
+  { id: "biometric", label: "Biometric Assessment", description: "Objective, data-driven evaluations that feed the Apex Vault Passport." },
+  { id: "insurance-legal", label: "Insurance & Legal", description: "MVA, WSIB, and slip-and-fall rehabilitation with direct billing and medico-legal reporting." },
+  { id: "corporate", label: "Corporate Health", description: "Workplace wellness, ergonomic assessments, and return-to-work programs." },
+  { id: "senior", label: "Senior Care", description: "Fall prevention, balance training, and TeleRehab for aging-in-place." },
+];
+
 export const services: Service[] = [
   {
     slug: "physiotherapy",
+    category: "clinical",
     image: servicePhysiotherapy,
     title: "Physiotherapy",
     shortDesc: "Evidence-based treatment to restore movement, reduce pain, and improve physical function after injury or surgery.",
@@ -51,6 +82,7 @@ export const services: Service[] = [
   },
   {
     slug: "chiropractic-care",
+    category: "clinical",
     image: serviceChiropractic,
     title: "Chiropractic Care",
     shortDesc: "Spinal adjustments and musculoskeletal care to relieve pain, restore alignment, and promote natural healing.",
@@ -70,6 +102,7 @@ export const services: Service[] = [
   },
   {
     slug: "massage-therapy",
+    category: "clinical",
     image: serviceMassage,
     title: "Massage Therapy",
     shortDesc: "Therapeutic massage to relieve muscle tension, reduce stress, and accelerate recovery from injury.",
@@ -89,6 +122,7 @@ export const services: Service[] = [
   },
   {
     slug: "acupuncture",
+    category: "clinical",
     image: serviceAcupuncture,
     title: "Acupuncture",
     shortDesc: "Traditional acupuncture therapy to manage pain, reduce inflammation, and support the body's healing response.",
@@ -108,6 +142,7 @@ export const services: Service[] = [
   },
   {
     slug: "naturopathic-medicine",
+    category: "clinical",
     image: serviceNaturopathic,
     title: "Naturopathic Medicine",
     shortDesc: "Holistic health care combining natural therapies with clinical science to treat the root cause of illness.",
@@ -127,6 +162,7 @@ export const services: Service[] = [
   },
   {
     slug: "chiropody",
+    category: "clinical",
     image: serviceChiropody,
     title: "Chiropody (Foot Care)",
     shortDesc: "Professional foot care for pain relief, injury prevention, and treatment of common foot conditions.",
@@ -146,6 +182,7 @@ export const services: Service[] = [
   },
   {
     slug: "motor-vehicle-accident-rehabilitation",
+    category: "insurance-legal",
     image: serviceMva,
     title: "Motor Vehicle Accident Rehabilitation",
     shortDesc: "Comprehensive rehab programs for whiplash, soft tissue injuries, and trauma from motor vehicle accidents.",
@@ -165,6 +202,7 @@ export const services: Service[] = [
   },
   {
     slug: "slip-and-fall-rehabilitation",
+    category: "insurance-legal",
     image: serviceSlipFall,
     title: "Slip & Fall Rehabilitation",
     shortDesc: "Targeted recovery programs for injuries sustained from slips, trips, and falls including fractures and sprains.",
@@ -184,6 +222,7 @@ export const services: Service[] = [
   },
   {
     slug: "tele-rehab-services",
+    category: "clinical",
     image: serviceTelerehab,
     title: "Tele-Rehab Services",
     shortDesc: "Virtual rehabilitation sessions from the comfort of your home with guided exercises and real-time support.",
@@ -202,7 +241,8 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "exopod-services",
+    slug: "exopod-therapy",
+    category: "biometric",
     image: serviceExopod,
     title: "Exopod Therapy",
     shortDesc: "Advanced lower limb rehabilitation therapy to restore mobility, improve gait, and reduce foot and ankle pain.",
@@ -224,6 +264,7 @@ export const services: Service[] = [
   },
   {
     slug: "wsib-rehabilitation",
+    category: "insurance-legal",
     image: serviceWsib,
     title: "WSIB Rehabilitation",
     shortDesc: "Workplace injury rehabilitation programs supporting safe return to work through WSIB-approved therapy.",
@@ -243,6 +284,7 @@ export const services: Service[] = [
   },
   {
     slug: "non-rmt-massage",
+    category: "clinical",
     image: serviceNonRmtMassage,
     title: "Non-RMT Massage",
     shortDesc: "Therapeutic massage focused on muscle relaxation, tension relief, and supporting overall physical wellness.",
@@ -262,6 +304,7 @@ export const services: Service[] = [
   },
   {
     slug: "personalized-wellness",
+    category: "clinical",
     image: servicePersonalizedWellness,
     title: "Personalized Wellness",
     shortDesc: "Custom wellness programs combining rehabilitation, lifestyle guidance, and preventative care for long-term health.",
@@ -281,6 +324,7 @@ export const services: Service[] = [
   },
   {
     slug: "osteopathy",
+    category: "clinical",
     image: serviceOsteopathy,
     title: "Osteopathy",
     shortDesc: "Holistic manual therapy to restore body function through gentle manipulation of muscles, joints, and connective tissues.",
@@ -296,6 +340,245 @@ export const services: Service[] = [
       { q: "Is osteopathic treatment painful?", a: "Most patients find osteopathic treatment gentle and relaxing. Some may experience mild soreness afterward, similar to after light exercise, which typically resolves within 24-48 hours." },
       { q: "How many osteopathy sessions will I need?", a: "This depends on your condition and goals. Acute issues may resolve in 3-6 sessions, while chronic or complex conditions may require ongoing care. Your practitioner will discuss a recommended treatment plan after your initial assessment." },
       { q: "Is osteopathy covered by insurance?", a: "Many extended health benefit plans cover osteopathic treatment. We recommend checking with your insurance provider. Our team can assist with direct billing where coverage is available." },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  // BIOMETRIC ASSESSMENT SERVICES — feed the Apex Vault Passport
+  // ─────────────────────────────────────────────────────────────
+  {
+    slug: "functional-capacity-evaluation",
+    category: "biometric",
+    image: serviceFce,
+    title: "Functional Capacity Evaluation (FCE)",
+    shortDesc: "An objective, standardized assessment of your physical work capacity — the gold-standard report for WSIB, insurers, and medico-legal files.",
+    longDesc: "A Functional Capacity Evaluation (FCE) is a comprehensive, objective assessment of a client's ability to perform work-related tasks safely. Conducted over a half- or full-day at Apex Rehab, the FCE combines validated strength, range-of-motion, lifting, carrying, balance, and endurance tests with pain-response and validity measures. The final report is defensible, referable, and written to the standards accepted by WSIB, ICBC-equivalents, disability insurers, employers, and the courts — and every result is archived in the Apex Vault Passport for longitudinal comparison.",
+    benefits: ["Objective, standardized data instead of subjective reports", "Defensible in WSIB and medico-legal settings", "Identifies safe return-to-work capacity", "Establishes a biometric baseline in the Apex Vault", "Turnaround within 5 business days"],
+    conditions: ["Workplace injury / WSIB claims", "Motor vehicle accident recovery", "Long-term disability claims", "Return-to-work planning", "Medico-legal / personal injury files", "Pre-employment fitness-for-duty"],
+    process: ["Referral intake and goal setting", "Validated test battery (strength, ROM, lifting, balance, endurance)", "Pain response and effort-validity measures", "Job-demand comparison (if applicable)", "Written report with recommendations", "Result archived in Apex Vault Passport"],
+    duration: "4–6 hours (full FCE) or 2 hours (FMC snapshot)",
+    frequency: "Once per claim; repeatable annually for progress tracking",
+    whatToExpect: "Wear comfortable clothing you can move in — athletic wear is ideal. You'll complete an intake and goal review, then move through a structured battery of tests with breaks. Each test is explained before it begins, and our clinician monitors effort, pain response, and validity indicators throughout. A full written report is delivered to you and the referring party within 5 business days, and the results are stored in your Apex Vault Passport for future comparison.",
+    faqs: [
+      { q: "What is a Functional Capacity Evaluation?", a: "An FCE is a structured, objective assessment of a person's ability to perform work-related physical tasks. It measures strength, range of motion, lifting capacity, endurance, and balance using validated protocols, and produces a written report accepted by WSIB, insurers, employers, and courts." },
+      { q: "How long does an FCE take?", a: "A full FCE typically takes 4–6 hours in a single day or split across two days. The shorter FMC snapshot takes about 2 hours. Your clinician will recommend the right format based on your file." },
+      { q: "Does WSIB cover an FCE?", a: "Yes — WSIB routinely funds FCEs as part of return-to-work and loss-of-earnings decisions. We submit the invoice directly to WSIB when a claim number and case manager are provided." },
+      { q: "Who can refer for an FCE?", a: "FCEs are referred by WSIB case managers, disability insurers, IME companies, personal injury lawyers, family physicians, and employers. Self-referrals are also accepted." },
+      { q: "How soon do I get the report?", a: "Standard turnaround is 5 business days. Rush turnaround (72 hours) is available for medico-legal files at an additional fee." },
+    ],
+  },
+  {
+    slug: "functional-movement-capacity",
+    category: "biometric",
+    image: serviceFmc,
+    title: "Functional Movement Capacity (FMC) Snapshot",
+    shortDesc: "A fast, focused biometric screen that captures your baseline movement profile in under two hours — the first entry in your Apex Vault.",
+    longDesc: "Functional Movement Capacity (FMC) is a condensed, high-signal version of our full FCE. In under two hours, our clinicians capture your baseline strength, mobility, and movement-quality profile across the key kinetic chains. FMC is ideal for patients starting a rehabilitation journey, athletes benchmarking readiness, or corporate wellness programs tracking workforce capacity over time. Every FMC result is stored in the Apex Vault Passport and provides the starting point for every subsequent reassessment.",
+    benefits: ["Completed in under 2 hours", "Objective movement-quality baseline", "Ideal for pre/post rehab comparison", "Fraction of the cost of a full FCE", "Feeds directly into the Apex Vault"],
+    conditions: ["New patient baseline", "Corporate health programs", "Pre-surgery benchmarking", "Athletic-readiness screening", "Pre-/post-rehab comparison", "Annual wellness check-in"],
+    process: ["Goal and history intake", "Strength and mobility screen", "Dynamic movement assessment", "Balance and coordination tests", "Summary report and Vault entry"],
+    duration: "90–120 minutes",
+    frequency: "Annually, or before/after a rehab episode",
+    whatToExpect: "You'll move through a condensed version of our full battery — strength screens, range of motion, single-leg balance, dynamic movement patterns, and a short endurance measure. The clinician narrates each step. You leave with a one-page summary and your result is archived in the Apex Vault so future tests can show measurable change.",
+    faqs: [
+      { q: "What is the difference between FMC and FCE?", a: "An FCE is the full medico-legal-grade evaluation (4–6 hours, comprehensive report). An FMC is a faster baseline screen (under 2 hours) focused on movement quality and capacity — suitable for wellness, athletic, or corporate contexts rather than legal files." },
+      { q: "Do I need a referral for an FMC?", a: "No — FMC is available on a self-referral basis. It is also commonly included in corporate wellness packages." },
+      { q: "Is FMC covered by insurance?", a: "Coverage varies by extended health plan. Many wellness-focused plans include it under physiotherapy or preventive care." },
+      { q: "Can I repeat an FMC to track progress?", a: "Yes — that's the point. Because your result lives in the Apex Vault, every subsequent FMC produces a side-by-side comparison with prior visits." },
+      { q: "Is an FMC enough for a WSIB claim?", a: "No. WSIB claims, medico-legal files, and disability reviews require the full FCE. FMC is a wellness and baseline product." },
+    ],
+  },
+  {
+    slug: "3d-movement-analysis",
+    category: "biometric",
+    image: service3dMovement,
+    title: "3D Movement Analysis",
+    shortDesc: "Markerless 3D motion capture that measures joint angles, symmetry, and movement quality with sub-degree precision.",
+    longDesc: "Apex Rehab's 3D Movement Analysis captures full-body kinematics in real time using markerless depth-sensing technology. Clinicians use the system to quantify joint angles, left-right symmetry, movement compensations, and sport-specific mechanics that the naked eye cannot reliably detect. Results are rendered as visual reports you can actually understand — and every session is stored in the Apex Vault Passport so changes over weeks, months, or years are instantly visualized.",
+    benefits: ["Objective joint-angle and symmetry data", "Detects compensations clinicians miss visually", "Sport- and task-specific movement screens", "Rehabilitation progress tracking", "Results archived in Apex Vault"],
+    conditions: ["Post-surgical rehabilitation", "Return-to-sport clearance", "ACL / knee reconstruction recovery", "Shoulder and hip impingement", "Gait and running mechanics", "Chronic pain with movement component"],
+    process: ["Calibration and goal setting", "Baseline movement capture (squat, lunge, sport-specific patterns)", "Clinician-led kinematic review", "Corrective exercise prescription", "Follow-up capture to measure change"],
+    duration: "45–60 minutes",
+    frequency: "At baseline, mid-rehab, and discharge",
+    whatToExpect: "Wear fitted athletic clothing so the capture system can read your body segments clearly. You'll move through standardized patterns (squat, lunge, single-leg hop, sport-specific tasks) while the system captures 3D joint data. Your clinician reviews the visualization with you on-screen and prescribes corrective work. Results are stored in the Apex Vault for future comparison.",
+    faqs: [
+      { q: "What is 3D movement analysis?", a: "3D movement analysis uses depth-sensing cameras to capture a full-body 3D model of how you move. It measures joint angles, symmetry, and compensations with precision a human clinician cannot match by observation alone." },
+      { q: "Do I need reflective markers?", a: "No. Our system is markerless — you wear normal fitted athletic clothing and the cameras handle the rest." },
+      { q: "How is this different from regular physiotherapy assessment?", a: "A standard physio assessment is clinician-observed. 3D movement analysis adds objective, quantitative kinematic data on top — you leave with numbers, not just impressions." },
+      { q: "Is it covered by insurance?", a: "It is typically delivered as part of a physiotherapy, post-surgical, or return-to-sport consultation and billed under those codes. Coverage depends on your plan." },
+      { q: "Can I see my data?", a: "Yes — you receive a plain-language visual report, and the full dataset is archived in your Apex Vault Passport for any future clinician (or yourself) to review." },
+    ],
+  },
+  {
+    slug: "ergonomic-assessment",
+    category: "biometric",
+    image: serviceErgonomic,
+    title: "Ergonomic Assessment",
+    shortDesc: "On-site or virtual workstation assessment that identifies injury risk and delivers specific, actionable fixes for employees and employers.",
+    longDesc: "Our Ergonomic Assessment service evaluates your workstation — whether it's a home office, shared desk, industrial station, or driver's seat — and returns a written report with prioritized, specific recommendations. Apex Rehab ergonomists combine postural analysis, anthropometric measurement, and job-demand review to identify risk factors before they become injuries. Reports are tailored for the audience: employees get a 1-page action list; employers get a risk-rated, costed remediation plan.",
+    benefits: ["Prevent repetitive strain and postural injuries", "Specific, prioritized recommendations (not generic tips)", "On-site or virtual delivery", "Risk-rated reports for employers", "Reduces absenteeism and WSIB exposure"],
+    conditions: ["Neck / shoulder / wrist pain at work", "Return-to-work accommodation planning", "Pre-injury prevention programs", "Home-office setup review", "WSIB early-intervention files", "Disability case-manager requests"],
+    process: ["Intake: job description and symptoms", "On-site or video workstation capture", "Postural and anthropometric measurement", "Written report with prioritized fixes", "Employer summary (if requested)", "Follow-up review at 4–6 weeks"],
+    duration: "60–90 minutes per workstation",
+    frequency: "As needed; annually for high-risk roles",
+    whatToExpect: "Your assessor reviews your job description and any current symptoms, then either visits your workstation or captures it over video. They take postural measurements, ask you to demonstrate common tasks, and identify specific risk factors. You'll receive a written report within 3 business days with prioritized recommendations — what to change first, what to change next, and what can wait. For employer clients, a consolidated summary is provided.",
+    faqs: [
+      { q: "What is an ergonomic assessment?", a: "An ergonomic assessment is a structured review of a workstation and the person working at it. It identifies mismatches between the worker, the task, and the environment that can cause injury over time — and returns specific fixes." },
+      { q: "Can you do this virtually?", a: "Yes. Virtual assessments use a short video capture plus live video review. They are equivalent in quality to on-site for office settings. Industrial or vehicle-based roles are best assessed on-site." },
+      { q: "Will my employer pay for this?", a: "Many employers do, as part of occupational health programs or WSIB early-intervention. We can invoice the employer directly when that is arranged." },
+      { q: "How does it connect to the Apex Vault?", a: "If you're an ongoing patient, the ergonomic risk factors are logged in your Vault so future assessments can track whether your workstation changes have actually reduced injury risk." },
+      { q: "How long until I see improvement?", a: "Most clients report measurable symptom reduction within 2–4 weeks of implementing the prioritized changes." },
+    ],
+  },
+  {
+    slug: "exopod-therapy",
+    category: "biometric",
+    image: serviceExopod,
+    title: "Exopod Therapy",
+    shortDesc: "Robotic lower-limb biometric assessment and rehabilitation — objective data for gait, strength, and neuromuscular recovery.",
+    longDesc: "Exopod is Apex Rehab's robotic lower-limb assessment and therapy platform. It measures hip, knee, and ankle strength, range, and neuromuscular control with clinical-grade precision, then delivers targeted, data-guided rehabilitation. The system is especially effective for post-surgical knee and ankle recovery, chronic lower-limb weakness, and neurological gait disorders. Every session feeds into the Apex Vault Passport for longitudinal tracking.",
+    benefits: ["Objective lower-limb strength and ROM data", "Data-guided, progressively loaded rehab", "Accelerates post-surgical return", "Quantifies left-right symmetry", "Results stored in Apex Vault"],
+    conditions: ["Post-ACL reconstruction recovery", "Knee / hip / ankle surgery rehab", "Chronic lower-limb weakness", "Gait disorders after stroke or injury", "Return-to-sport lower-limb clearance", "Osteoarthritis strength management"],
+    process: ["Baseline measurement of strength and ROM", "Symmetry and neuromuscular profile", "Data-guided rehabilitation session", "Progressive loading across visits", "Re-measure and Vault update"],
+    duration: "45–60 minutes per session",
+    frequency: "2–3 sessions per week during rehab",
+    whatToExpect: "You'll be fitted into the Exopod system while seated or standing, depending on the target joint. The system measures your active and passive movement at each joint and builds a per-joint strength and symmetry profile. Your physio then guides a rehabilitation session with live biofeedback on-screen. Each session's data is archived in the Apex Vault so you can see your recovery curve over time.",
+    faqs: [
+      { q: "Is Exopod therapy safe?", a: "Yes. The system delivers controlled, measured loads within the range your clinician sets. It is safer and more progressive than open-ended gym rehabilitation because every rep is measured." },
+      { q: "Who is a good candidate?", a: "Post-surgical lower-limb patients (ACL, meniscus, total-knee, Achilles), chronic weakness patients, and athletes returning to sport benefit most. Your physiotherapist will confirm suitability." },
+      { q: "Is it covered by insurance?", a: "Exopod sessions are delivered as part of physiotherapy and billed under physio codes. Coverage depends on your extended health plan." },
+      { q: "How soon will I see results?", a: "Most patients see measurable strength and symmetry change within 6–10 sessions, with visible graphs from the Vault to prove it." },
+      { q: "What makes this different from regular physio?", a: "Regular physio is clinician-observed. Exopod adds per-rep, per-joint objective measurement — so progress is visible, not just described." },
+    ],
+  },
+  {
+    slug: "grip-strength-assessment",
+    category: "biometric",
+    image: serviceGrip,
+    title: "Grip Strength Assessment",
+    shortDesc: "Standardized grip-strength testing that correlates with whole-body health, rehab progress, and return-to-work capacity.",
+    longDesc: "Grip strength is one of the most validated single-measure predictors of general health, post-operative outcome, and rehabilitation progress in the clinical literature. Apex Rehab delivers a standardized Jamar-protocol grip assessment in a focused 20-minute visit, producing age- and sex-normed results. It is routinely requested for WSIB files, return-to-work decisions, and longitudinal wellness tracking — and every result is stored in the Apex Vault.",
+    benefits: ["Validated health and recovery indicator", "Short visit (20 minutes)", "Age- and sex-normed results", "Frequently required for WSIB and insurance files", "Tracked over time in Apex Vault"],
+    conditions: ["Hand / wrist / forearm injury recovery", "WSIB return-to-work assessments", "Post-stroke rehab monitoring", "Frailty screening in older adults", "Workplace fitness-for-duty", "General wellness benchmarking"],
+    process: ["Positioning per Jamar protocol", "Three measured trials per hand", "Age/sex normalization", "Report with comparison to norms", "Vault archive"],
+    duration: "15–20 minutes",
+    frequency: "As needed; monthly for active rehab",
+    whatToExpect: "You'll be seated with your arm positioned in the standard Jamar protocol (shoulder adducted, elbow at 90°, wrist in neutral). You perform three maximal grip efforts per hand with rest between trials. Results are compared against validated age- and sex-normed data. You receive a short report and the result is added to your Apex Vault.",
+    faqs: [
+      { q: "Why does grip strength matter?", a: "Decades of clinical literature show grip strength correlates with general health, surgical recovery, frailty risk, and return-to-work capacity. It's a fast, cheap, reliable measure of functional status." },
+      { q: "Do I need a referral?", a: "No. Grip strength assessments are available on a self-referral basis, and are also commonly included in WSIB and disability-insurer requests." },
+      { q: "How is the test standardized?", a: "We follow the American Society of Hand Therapists Jamar protocol: specific positioning, three trials per hand, averaged results, compared against published norms." },
+      { q: "Is it covered by insurance?", a: "When delivered as part of a physiotherapy visit, yes. WSIB and insurer-referred assessments are invoiced directly." },
+      { q: "How does it fit into the Apex Vault?", a: "Every grip result is archived in the Vault, so if you return in six months or three years, we can instantly show whether your strength has changed." },
+    ],
+  },
+  {
+    slug: "hrv-biometric-profiling",
+    category: "biometric",
+    image: serviceHrv,
+    title: "HRV & Biometric Profiling",
+    shortDesc: "Heart-rate-variability and autonomic profiling that reveals recovery, stress, and training-load status beyond what you can feel.",
+    longDesc: "Heart Rate Variability (HRV) profiling measures the subtle beat-to-beat variation in your heart rhythm — a validated window into your autonomic nervous system. Apex Rehab combines resting and response HRV with orthostatic, breathing, and effort tests to build a personalized recovery and stress profile. It is especially valuable for post-concussion patients, chronic pain and fatigue presentations, athletes managing training load, and executives monitoring burnout risk. Every result enters your Apex Vault Passport.",
+    benefits: ["Objective autonomic and recovery data", "Detects overtraining and burnout risk", "Post-concussion and chronic-fatigue monitoring", "Informs pacing and rehab intensity", "Longitudinal tracking in the Apex Vault"],
+    conditions: ["Post-concussion syndrome", "Chronic pain and fatigue", "Athletic training-load management", "Stress and burnout assessment", "Post-COVID / long-COVID monitoring", "General wellness profiling"],
+    process: ["Resting HRV capture", "Orthostatic and breathing tests", "Effort-response profile (optional)", "Clinician review and pacing plan", "Monthly re-profile in the Vault"],
+    duration: "45 minutes",
+    frequency: "Monthly during active rehab; quarterly for maintenance",
+    whatToExpect: "You'll be fitted with a clinical-grade chest-strap or finger sensor. The assessment combines a resting baseline, an orthostatic (lying-to-standing) challenge, a paced-breathing test, and optionally a brief effort response. Your clinician interprets the profile with you, explains the pacing implications, and stores the dataset in your Apex Vault. Monthly re-tests build a recovery curve over time.",
+    faqs: [
+      { q: "What is HRV?", a: "Heart Rate Variability is the variation in time between consecutive heartbeats. It's a validated, non-invasive marker of autonomic nervous-system balance, recovery capacity, and stress load." },
+      { q: "Who benefits most from HRV profiling?", a: "Post-concussion patients, chronic pain and fatigue sufferers, athletes managing training load, and high-stress professionals are the most common referrals." },
+      { q: "Is this the same as a consumer wearable HRV score?", a: "No. Consumer wearables give a single daily number. Clinical HRV profiling uses specific protocols (orthostatic, breathing, response) and produces a multi-dimensional autonomic map." },
+      { q: "Is it covered by insurance?", a: "When delivered as part of a physiotherapy or wellness visit, typically yes. Coverage depends on plan." },
+      { q: "How does it tie into the Apex Vault?", a: "Each profile is stored so autonomic recovery can be tracked the same way we track grip strength or FCE results — over months and years." },
+    ],
+  },
+  {
+    slug: "fall-risk-gait-analysis",
+    category: "biometric",
+    image: serviceFallRisk,
+    title: "Fall Risk & Gait Analysis",
+    shortDesc: "Standardized fall-risk screening and quantitative gait analysis — especially valuable for seniors, post-stroke, and LTC referrals.",
+    longDesc: "Falls are the leading cause of injury hospitalization for Canadian seniors. Apex Rehab's Fall Risk & Gait Analysis combines validated clinical screens (Timed Up-and-Go, Berg Balance, Tinetti) with quantitative gait measurement — step length, cadence, symmetry, variability — to produce a defensible risk score and a targeted intervention plan. Reports are routinely delivered to family doctors, LTC facilities, case managers, and family caregivers, and results are archived in the Apex Vault for ongoing monitoring.",
+    benefits: ["Validated clinical fall-risk score", "Quantitative gait data (not just observation)", "Targeted intervention plan", "Defensible reporting for LTC / insurer / family", "Archived in the Apex Vault for monitoring"],
+    conditions: ["Seniors with recent falls or near-falls", "Post-stroke gait rehabilitation", "Post-hip-replacement recovery", "Parkinson's and neurological gait disorders", "Long-term-care pre-admission screening", "Caregiver concern"],
+    process: ["Clinical screens (TUG, Berg, Tinetti)", "Quantitative gait capture", "Home-environment review (if applicable)", "Risk-stratified report", "Intervention plan and Vault entry"],
+    duration: "60 minutes",
+    frequency: "Every 6–12 months; sooner after a fall or condition change",
+    whatToExpect: "You'll complete the validated clinical screens with your clinician, then walk through our quantitative gait system. If home-based, the clinician reviews key environmental risks (lighting, rugs, stairs, bathroom). You receive a risk-stratified report with a specific intervention plan — exercise, equipment, environmental changes — and the result is archived in the Vault so future assessments can show whether risk has actually reduced.",
+    faqs: [
+      { q: "Who should be assessed?", a: "Any senior with a recent fall or near-fall, anyone with a neurological gait disorder, post-stroke and post-hip-replacement patients, and caregivers concerned about a loved one's balance." },
+      { q: "Do you come to the home?", a: "Yes — home-based assessment is available and recommended when the environment itself contributes to fall risk (stairs, bathroom, loose rugs)." },
+      { q: "Is this covered by OHIP or private insurance?", a: "The assessment itself is typically covered under physiotherapy on extended health plans. LTC and home-care funded assessments can be arranged directly." },
+      { q: "What's the difference from a doctor's balance check?", a: "A doctor's balance check is observational and brief. Our assessment adds quantitative gait data, validated scoring, environmental review, and a specific written intervention plan." },
+      { q: "How does it fit the Apex Vault?", a: "Each assessment is archived so declines — or improvements after intervention — are instantly visible over years of follow-up." },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  // INSURANCE & LEGAL SERVICES — WSIB, MVA, medico-legal, RTW, RTS
+  // ─────────────────────────────────────────────────────────────
+  {
+    slug: "return-to-work",
+    category: "insurance-legal",
+    image: serviceRtw,
+    title: "Return to Work (RTW)",
+    shortDesc: "Structured, evidence-based return-to-work rehabilitation and reporting — what WSIB, employers, and insurers actually require.",
+    longDesc: "Apex Rehab's Return to Work (RTW) program guides injured workers back to sustainable employment. Combining an FCE or FMC baseline, targeted rehabilitation, employer-facing work-hardening protocols, and written RTW reports, we deliver a clear, defensible pathway from injury to full-duty work. The program is built for WSIB case-managed files, disability insurer files, and employer-funded early-intervention — and every milestone is archived in the Apex Vault Passport.",
+    benefits: ["Structured phased return to full duties", "FCE-anchored objective progress tracking", "WSIB- and insurer-compatible reporting", "Reduces re-injury and claim duration", "Vault-archived capacity data"],
+    conditions: ["WSIB workplace injury claims", "Long-term disability claims", "Motor vehicle accident recovery", "Post-surgical work capacity", "Chronic pain with work-capacity limits", "Musculoskeletal injuries of any region"],
+    process: ["FCE or FMC baseline assessment", "Graded work-hardening rehabilitation", "Job-demand matching and modification planning", "Employer-facing restriction letter", "Progressive return schedule (part-day → full-time)", "Final FCE and RTW close-out report"],
+    duration: "6–12 weeks typical program",
+    frequency: "2–3 rehab sessions per week",
+    whatToExpect: "We start with a Functional Capacity Evaluation to benchmark where you are today against your job demands. From there, your clinician designs a graded rehabilitation and work-hardening plan — simulating the physical demands of your role under progressive load. At the midpoint we produce a restriction letter for your employer, and at close we deliver a final FCE comparing start and end capacity. Your case manager gets structured updates throughout, and all data is stored in the Vault.",
+    faqs: [
+      { q: "Does WSIB cover return-to-work rehab?", a: "Yes — WSIB routinely funds RTW programs as part of Return to Work / Labour Market Re-Entry services. We submit directly to WSIB when a claim number and case manager contact are provided." },
+      { q: "How long does a typical RTW program take?", a: "Most programs run 6–12 weeks, depending on the injury, the job demands, and the pace of recovery. Complex files can extend to 16 weeks with insurer approval." },
+      { q: "Can my employer be involved?", a: "Yes. We routinely coordinate with employer health-and-safety contacts to align restrictions, modified duties, and the return schedule. With consent, we provide employer-facing letters and progress updates." },
+      { q: "What if my job demands change?", a: "If your role has been modified or you're returning to a different position, we re-anchor the FCE against the new job description and adjust the rehab plan accordingly." },
+      { q: "Is this just for WSIB claims?", a: "No. We deliver RTW for disability insurers, motor-vehicle claims, and self-pay or employer-funded early-intervention files as well." },
+    ],
+  },
+  {
+    slug: "return-to-sport",
+    category: "insurance-legal",
+    image: serviceRts,
+    title: "Return to Sport (RTS)",
+    shortDesc: "Biometric-anchored return-to-sport clearance — not just when you feel ready, but when the data says you are.",
+    longDesc: "Apex Rehab's Return to Sport (RTS) program is the evidence-based, biometric-anchored alternative to 'how do you feel?' clearance. Combining 3D movement analysis, robotic strength testing, limb-symmetry scoring, and sport-specific functional testing, we produce an objective RTS decision — defensible for coaches, team physicians, insurers, and the athlete. Every milestone is archived in the Apex Vault so progression, not just current status, is visible.",
+    benefits: ["Objective symmetry and strength benchmarks", "Sport-specific functional testing", "Reduces re-injury risk", "Defensible clearance report for coaches and teams", "Results archived in Apex Vault"],
+    conditions: ["ACL / meniscus reconstruction", "Ankle and shoulder stabilization surgery", "Concussion return-to-play", "Hamstring and groin strains", "Overuse injuries in youth and amateur sport", "Professional and varsity RTS clearance"],
+    process: ["Baseline 3D movement and symmetry capture", "Sport-specific functional testing battery", "Strength, power, and control re-measurement", "Progressive return-to-training protocol", "Final RTS clearance report + Vault entry"],
+    duration: "Clearance visit: 90 minutes. Full program: 8–16 weeks.",
+    frequency: "2–3 sessions per week during rehab",
+    whatToExpect: "Your initial visit captures baseline 3D movement, per-joint strength, left-right symmetry, and sport-specific functional tasks. Your clinician then runs a progressive training and testing protocol over the weeks that follow, with measurable criteria for each RTS stage. At clearance, the final report documents which evidence-based benchmarks you have met — symmetry > 90%, power recovery, control scores, sport-specific functional tests — and recommends return, return-with-restriction, or more rehab.",
+    faqs: [
+      { q: "What criteria do you use for RTS clearance?", a: "We follow published consensus criteria for the injury: limb-symmetry ≥ 90% for lower-limb, sport-specific functional performance, psychological readiness scales, and injury-specific additional tests (e.g., single-leg hop battery, Y-balance, 505 agility)." },
+      { q: "How is this different from my physio's clearance?", a: "A typical clearance is clinician-judgement based. RTS at Apex is data-anchored — you leave with symmetry percentages, power numbers, and sport-test scores, not just an impression." },
+      { q: "Do you work with my coach or team physio?", a: "Yes — we routinely share reports with coaches, team physios, and sports medicine physicians with your consent." },
+      { q: "Is RTS covered by insurance?", a: "Individual rehabilitation visits are typically covered under physiotherapy on extended health plans. The dedicated RTS clearance assessment is often an add-on fee." },
+      { q: "How does it tie to the Apex Vault?", a: "Every test result lives in your Vault. If you come back after a second injury, we start from your documented baseline — not from zero." },
+    ],
+  },
+  {
+    slug: "medico-legal-assessments",
+    category: "insurance-legal",
+    image: serviceMedicoLegal,
+    title: "Medico-Legal Assessments (IME Support)",
+    shortDesc: "Independent, defensible functional assessment reports for personal injury files, IME companies, and long-term disability claims.",
+    longDesc: "Apex Rehab delivers medico-legal-grade functional assessments for Ontario's personal injury, long-term disability, and IME markets. Our reports are built to the standards expected by defence and plaintiff counsel, adjudicators, and IME scheduling companies: validated test batteries, effort and validity measures, objective symmetry and capacity data, and clear expert opinion framed in the language of the insurance and legal contexts. Every assessment is archived in the Apex Vault so re-examination and longitudinal comparison are available on request.",
+    benefits: ["Defensible, expert-witness-grade reporting", "Objective biometric and functional data", "Validity, effort, and consistency scoring", "Rush 72-hour turnaround available", "Re-examinable — all data in the Vault"],
+    conditions: ["Personal injury litigation (plaintiff or defence)", "Long-term disability claims and reviews", "WSIB medico-legal files", "Motor vehicle accident catastrophic determinations", "IME company-scheduled assessments", "Catastrophic impairment (CAT) determinations"],
+    process: ["Referral intake (lawyer, insurer, IME scheduler)", "Records review (prior medicals, imaging, decisions)", "Validated functional and biometric assessment", "Effort, validity, and consistency measures", "Written report with opinion (5-day or 72-hour rush)", "Vault archive for re-examination"],
+    duration: "Full assessment: 4–6 hours. Report: 5 business days (rush 72 hrs).",
+    frequency: "As required; re-examinations common at 6–12 month intervals",
+    whatToExpect: "You'll complete an intake and records review, then undergo a full functional and biometric battery — strength, movement, endurance, pain response, validity and effort measures, activity tolerances. The assessing clinician produces a written report addressing the referrer's specific questions (capacity, limitations, prognosis, catastrophic threshold, etc.) with objective data supporting each conclusion. Standard turnaround is 5 business days; 72-hour rush is available for urgent files.",
+    faqs: [
+      { q: "Are your reports defensible in court?", a: "Yes. Our reports are structured to the standards expected by the Ontario court system and IME market — validated testing, documented validity and effort measures, objective data tables, and expert opinion framed in the relevant legal or insurance context." },
+      { q: "Do you work for plaintiff or defence?", a: "Both. Our role is independent functional assessment. We deliver the same objective battery and reporting regardless of which side retains us." },
+      { q: "What is your turnaround time?", a: "Standard turnaround is 5 business days from assessment to written report. Rush 72-hour turnaround is available for urgent files at additional fee." },
+      { q: "Can a file be re-examined later?", a: "Yes — that's a core advantage of the Apex Vault. Every dataset is archived, so if the file returns 12 or 24 months later, we can re-examine against the original objective benchmarks." },
+      { q: "How do I refer a medico-legal file?", a: "The /referrers/personal-injury-lawyers portal is built for this. Submit the intake form and our B2B team responds within one business day with scheduling and invoicing details." },
     ],
   },
 ];

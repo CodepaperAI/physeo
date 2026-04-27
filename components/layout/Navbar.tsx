@@ -7,33 +7,59 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const serviceLinks = [
+  // Clinical therapies
   { label: "Physiotherapy", path: "/services/physiotherapy" },
   { label: "Chiropractic Care", path: "/services/chiropractic-care" },
   { label: "Massage Therapy", path: "/services/massage-therapy" },
   { label: "Acupuncture", path: "/services/acupuncture" },
   { label: "Naturopathic Medicine", path: "/services/naturopathic-medicine" },
   { label: "Chiropody (Foot Care)", path: "/services/chiropody" },
-  { label: "MVA Rehabilitation", path: "/services/motor-vehicle-accident-rehabilitation" },
-  { label: "Slip & Fall Rehabilitation", path: "/services/slip-and-fall-rehabilitation" },
   { label: "Tele-Rehab Services", path: "/services/tele-rehab-services" },
-  { label: "Exopod Services", path: "/services/exopod-services" },
-  { label: "WSIB Rehabilitation", path: "/services/wsib-rehabilitation" },
   { label: "Non-RMT Massage", path: "/services/non-rmt-massage" },
   { label: "Personalized Wellness", path: "/services/personalized-wellness" },
   { label: "Osteopathy (Coming Soon)", path: "/services/osteopathy" },
+  // Biometric assessment — Apex Vault
+  { label: "Functional Capacity Evaluation (FCE)", path: "/services/functional-capacity-evaluation" },
+  { label: "Functional Movement Capacity (FMC)", path: "/services/functional-movement-capacity" },
+  { label: "3D Movement Analysis", path: "/services/3d-movement-analysis" },
+  { label: "Ergonomic Assessment", path: "/services/ergonomic-assessment" },
+  { label: "Exopod Therapy", path: "/services/exopod-therapy" },
+  { label: "Grip Strength Assessment", path: "/services/grip-strength-assessment" },
+  { label: "HRV & Biometric Profiling", path: "/services/hrv-biometric-profiling" },
+  { label: "Fall Risk & Gait Analysis", path: "/services/fall-risk-gait-analysis" },
+  // Insurance & legal
+  { label: "MVA Rehabilitation", path: "/services/motor-vehicle-accident-rehabilitation" },
+  { label: "Slip & Fall Rehabilitation", path: "/services/slip-and-fall-rehabilitation" },
+  { label: "WSIB Rehabilitation", path: "/services/wsib-rehabilitation" },
+  { label: "Return to Work (RTW)", path: "/services/return-to-work" },
+  { label: "Return to Sport (RTS)", path: "/services/return-to-sport" },
+  { label: "Medico-Legal Assessments", path: "/services/medico-legal-assessments" },
 ];
 
 const programLinks = [
-  { label: "Corporate Health", path: "/corporate-health" },
-  { label: "SeniorCare & TeleRehab", path: "/seniorcare-tele-rehab" },
+  { label: "Corporate Health", path: "/programs?tab=corporate" },
+  { label: "Senior Care & TeleRehab", path: "/programs?tab=senior" },
+  { label: "Return to Work (RTW)", path: "/programs?tab=rtw" },
+  { label: "Return to Sport (RTS)", path: "/programs?tab=rts" },
+];
+
+const referrerLinks = [
+  { label: "Disability Case Managers", path: "/referrers/disability-case-managers" },
+  { label: "WSIB Case Managers", path: "/referrers/wsib-case-managers" },
+  { label: "Personal Injury Lawyers", path: "/referrers/personal-injury-lawyers" },
+  { label: "IME Scheduling Companies", path: "/referrers/ime-companies" },
+  { label: "Employers & HR", path: "/referrers/employers-hr" },
+  { label: "Senior Care & LTC", path: "/referrers/senior-care-facilities" },
 ];
 
 const navLinks = [
   { label: "Home", path: "/" },
   { label: "About", path: "/about" },
   { label: "Services", path: "/services", dropdown: serviceLinks },
+  { label: "Apex Vault", path: "/apex-vault", highlight: true as const },
+  { label: "Programs", path: "/programs", dropdown: programLinks },
+  { label: "For Referrers", path: "/referrers", dropdown: referrerLinks },
   { label: "Team", path: "/team" },
-  { label: "Programs", path: "/corporate-health", dropdown: programLinks },
   { label: "Blog", path: "/blog" },
   { label: "Contact", path: "/contact" },
 ];
@@ -148,6 +174,18 @@ const Navbar = () => {
                     }`}
                   />
                 </Link>
+              ) : link.highlight ? (
+                <Link
+                  href={link.path}
+                  className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-colors ${
+                    isActive(link)
+                      ? "text-apex-amber-foreground bg-apex-amber"
+                      : "text-apex-amber-foreground bg-apex-amber hover:bg-apex-amber/90"
+                  } rounded-full px-3 py-1.5 shadow-sm`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-apex-amber-foreground" />
+                  {link.label}
+                </Link>
               ) : (
                 <Link
                   href={link.path}
@@ -169,7 +207,7 @@ const Navbar = () => {
         </div>
 
         <div className="hidden lg:block">
-          <Button asChild className="rounded-full px-6 font-semibold">
+          <Button asChild variant="cta" className="rounded-full px-6">
             <Link href="/book-appointment">Make Appointment</Link>
           </Button>
         </div>
@@ -219,6 +257,13 @@ const Navbar = () => {
                     </div>
                   )}
                 </>
+              ) : link.highlight ? (
+                <Link
+                  href={link.path}
+                  className="block mx-6 my-2 px-4 py-2.5 text-sm font-semibold text-apex-amber-foreground bg-apex-amber rounded-full text-center"
+                >
+                  {link.label}
+                </Link>
               ) : (
                 <Link
                   href={link.path}
@@ -232,7 +277,7 @@ const Navbar = () => {
             </div>
           ))}
           <div className="px-6 pt-2">
-            <Button asChild className="w-full rounded-full font-semibold">
+            <Button asChild variant="cta" className="w-full rounded-full">
               <Link href="/book-appointment">Make Appointment</Link>
             </Button>
           </div>

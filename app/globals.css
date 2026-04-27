@@ -4,52 +4,59 @@
 
 @layer base {
   :root {
+    /* Apex Rehab brand — locked by master brief
+       Primary (Apex Teal)  #007B8A → 187 100% 27%
+       Secondary (Navy)     #1A2B3C → 210 40% 17%
+       Accent (Amber, CTAs) #F4A623 → 38 90% 55% */
+
     --background: 0 0% 100%;
-    --foreground: 220 26% 17%;
+    --foreground: 210 40% 17%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 26% 17%;
+    --card-foreground: 210 40% 17%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 26% 17%;
+    --popover-foreground: 210 40% 17%;
 
-    --primary: 213 61% 46%;
+    --primary: 187 100% 27%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 43% 97%;
-    --secondary-foreground: 220 26% 17%;
+    --secondary: 210 30% 97%;
+    --secondary-foreground: 210 40% 17%;
 
-    --muted: 220 30% 94%;
-    --muted-foreground: 220 9% 34%;
+    --muted: 210 25% 94%;
+    --muted-foreground: 210 10% 35%;
 
-    --accent: 213 61% 46%;
+    --accent: 187 100% 27%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 90%;
-    --input: 220 15% 90%;
-    --ring: 213 61% 46%;
+    --border: 210 18% 90%;
+    --input: 210 18% 90%;
+    --ring: 187 100% 27%;
 
     --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 220 26% 17%;
-    --sidebar-primary: 213 61% 46%;
+    --sidebar-foreground: 210 40% 17%;
+    --sidebar-primary: 187 100% 27%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 43% 97%;
-    --sidebar-accent-foreground: 220 26% 17%;
-    --sidebar-border: 220 15% 90%;
-    --sidebar-ring: 213 61% 46%;
+    --sidebar-accent: 210 30% 97%;
+    --sidebar-accent-foreground: 210 40% 17%;
+    --sidebar-border: 210 18% 90%;
+    --sidebar-ring: 187 100% 27%;
 
-    --apex-dark: 220 26% 17%;
-    --apex-darker: 220 30% 12%;
-    --apex-blue: 213 61% 46%;
-    --apex-blue-light: 216 60% 58%;
-    --apex-navy: 220 26% 17%;
+    /* Brand tokens */
+    --apex-teal: 187 100% 27%;
+    --apex-teal-light: 187 70% 45%;
+    --apex-navy: 210 40% 17%;
+    --apex-navy-dark: 210 40% 12%;
+    --apex-amber: 38 90% 55%;
+    --apex-amber-foreground: 210 40% 17%;
 
-    --section-alt: 220 43% 97%;
+    --section-alt: 210 30% 97%;
   }
 }
 

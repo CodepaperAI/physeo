@@ -28,6 +28,7 @@
 /hero.png
 /hero-*.png
 /*.screenshot.png
+.scripts/*.png
 
 # misc — OS
 .DS_Store

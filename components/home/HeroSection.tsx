@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import Image from "next/image";
 
 const hero1 = "/assets/hero-1.jpg";
 const hero2 = "/assets/hero-2.jpg";
@@ -49,7 +50,14 @@ const HeroSection = () => {
           transition={{ duration: 0.7 }}
           className="absolute inset-0"
         >
-          <img src={slides[current].image} alt="" className="w-full h-full object-cover" />
+          <Image
+            src={slides[current].image}
+            alt=""
+            fill
+            priority={current === 0}
+            sizes="100vw"
+            className="object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent" />
         </motion.div>
       </AnimatePresence>
@@ -91,10 +99,10 @@ const HeroSection = () => {
             {slides[current].description}
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button asChild size="lg" className="rounded-full px-8 text-base font-semibold">
+            <Button asChild size="lg" variant="cta" className="rounded-full px-8 text-base">
               <Link href="/book-appointment">Book Appointment</Link>
             </Button>
-            <Button asChild size="lg" className="rounded-full px-8 text-base font-semibold">
+            <Button asChild size="lg" variant="outline" className="rounded-full px-8 text-base font-semibold bg-white/10 border-white/30 text-white hover:bg-white hover:text-foreground">
               <Link href="/services">Our Services</Link>
             </Button>
           </div>

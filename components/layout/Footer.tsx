@@ -10,15 +10,17 @@ const Footer = () => (
         {/* Brand */}
         <div className="order-2 lg:order-1">
           <Link href="/" className="flex items-center gap-2 mb-4">
-            <img 
-              src="/apex-logo.png" 
-              alt="Apex Rehab" 
+            <img
+              src="/apex-logo.png"
+              alt="Apex Rehab"
               className="h-14 w-auto object-contain"
             />
           </Link>
+          <p className="text-muted-foreground text-sm leading-relaxed mb-2">
+            Assess. Restore. Optimize.
+          </p>
           <p className="text-muted-foreground text-sm leading-relaxed">
-            Comprehensive rehabilitation and wellness services dedicated to helping you recover,
-            restore mobility, and live pain-free.
+            Ontario's Biometric Rehabilitation Hub — physiotherapy, functional assessment, and longitudinal health tracking across Mississauga &amp; Brampton.
           </p>
         </div>
 
@@ -30,9 +32,10 @@ const Footer = () => (
               { label: "Home", to: "/" },
               { label: "About Us", to: "/about" },
               { label: "Our Services", to: "/services" },
+              { label: "Apex Vault", to: "/apex-vault" },
+              { label: "Programs", to: "/programs" },
+              { label: "For Referrers", to: "/referrers" },
               { label: "Our Team", to: "/team" },
-              { label: "Corporate Health", to: "/corporate-health" },
-              { label: "SeniorCare & TeleRehab", to: "/seniorcare-tele-rehab" },
               { label: "Blog", to: "/blog" },
               { label: "Contact", to: "/contact" },
               { label: "Book Appointment", to: "/book-appointment" },
@@ -60,7 +63,7 @@ const Footer = () => (
               { label: "MVA Rehabilitation", to: "/services/motor-vehicle-accident-rehabilitation" },
               { label: "Slip & Fall Rehab", to: "/services/slip-and-fall-rehabilitation" },
               { label: "Tele-Rehab Services", to: "/services/tele-rehab-services" },
-              { label: "Exopod Services", to: "/services/exopod-services" },
+              { label: "Exopod Therapy", to: "/services/exopod-therapy" },
               { label: "WSIB Rehabilitation", to: "/services/wsib-rehabilitation" },
               { label: "Non-RMT Massage", to: "/services/non-rmt-massage" },
               { label: "Personalized Wellness", to: "/services/personalized-wellness" },
@@ -81,7 +84,17 @@ const Footer = () => (
           <ul className="space-y-3 text-sm text-muted-foreground">
             <li className="flex items-start gap-2">
               <MapPin className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-              Unit 3A, 1200 Derry Rd East, Mississauga, ON L5T 0B3
+              <span>
+                <strong className="text-foreground block">Mississauga</strong>
+                Unit 3A, 1200 Derry Rd East<br />Mississauga, ON L5T 0B3
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <MapPin className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+              <span>
+                <strong className="text-foreground block">Brampton</strong>
+                Secondary clinic — address coming soon
+              </span>
             </li>
             <li className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-primary shrink-0" />
@@ -89,7 +102,7 @@ const Footer = () => (
             </li>
             <li className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-primary shrink-0" />
-              <a href="mailto:info@apexrehab.com" className="hover:text-primary transition-colors">info@apexrehab.com</a>
+              <a href="mailto:info@apexrehab.ca" className="hover:text-primary transition-colors">info@apexrehab.ca</a>
             </li>
             <li className="flex items-start gap-2">
               <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" />
@@ -118,8 +131,18 @@ const Footer = () => (
     </div>
 
     <div className="border-t border-border">
-      <div className="container py-6 text-sm text-muted-foreground text-center sm:text-left">
-        <p>© 2026 Apex Rehab. All rights reserved.</p>
+      <div className="container py-6 text-sm text-muted-foreground">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <p className="text-center md:text-left">© 2026 Apex Rehab · apexrehab.ca · All rights reserved.</p>
+          <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+            <Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link>
+            <Link href="/accessibility" className="hover:text-primary transition-colors">Accessibility</Link>
+          </nav>
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground/80 leading-relaxed text-center md:text-left">
+          PHIPA notice — please do not submit personal health information through any of our website forms. Health information is collected in clinic, by phone, or via secure portal once consent is in place.
+        </p>
       </div>
     </div>
   </footer>
